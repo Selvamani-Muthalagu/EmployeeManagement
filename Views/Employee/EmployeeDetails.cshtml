@@ -1,0 +1,63 @@
+﻿  @model IEnumerable<EmployeeManagement.Entity.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Date of Joining</th>
+            <th>Actions</th>
+            <th>AssignCredentials</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int serialNo = 1;
+        }
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@serialNo</td>
+                <td>@employee.FirstName</td>
+                <td>@employee.LastName</td>
+                <td>@employee.Email</td>
+                <td>@employee.Phone</td>
+                <td>@employee.Department</td>
+                <td>@employee.Designation</td>
+                <td>@(employee.DateOfJoining?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                <td>
+                    <a href="@Url.Action("Edit", "Employee", new { id = employee.EmployeeId })" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="@Url.Action("Delete", "Employee", new { id = employee.EmployeeId })" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+
+                <td>
+                    <a href="@Url.Action("AssignToCredentials", "Employee", new { employeeId = employee.EmployeeId })" class="btn btn-success btn-sm">
+                        AssignToCredentials
+                    </a>
+
+                </td>
+
+            </tr>
+
+            serialNo++;
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No employees found.</div>
+}
+
+

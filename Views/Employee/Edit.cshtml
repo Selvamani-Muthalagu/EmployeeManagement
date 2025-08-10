@@ -1,0 +1,56 @@
+﻿@model EmployeeManagement.Entity.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label for="EmployeeId">Employee ID</label>
+        <input type="text" id="EmployeeId" name="EmployeeId" value="@Model.EmployeeId" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+        <label for="FirstName">First Name</label>
+        <input type="text" id="FirstName" name="FirstName" class="form-control" value="@Model.FirstName" required />
+        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="LastName">Last Name</label>
+        <input type="text" id="LastName" name="LastName" class="form-control" value="@Model.LastName" required />
+        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="Email">Email</label>
+        <input type="email" id="Email" name="Email" class="form-control" value="@Model.Email" required />
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="Phone">Phone</label>
+        <input type="text" id="Phone" name="Phone" class="form-control" value="@Model.Phone" required />
+        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="Department">Department</label>
+        <input type="text" id="Department" name="Department" class="form-control" value="@Model.Department" required />
+        @Html.ValidationMessageFor(m => m.Department, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="Designation">Designation</label>
+        <input type="text" id="Designation" name="Designation" class="form-control" value="@Model.Designation" required />
+        @Html.ValidationMessageFor(m => m.Designation, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+<a href="@Url.Action("EmployeeDetails", "Employee")" class="btn btn-secondary mt-2">Back to Employee Details</a>

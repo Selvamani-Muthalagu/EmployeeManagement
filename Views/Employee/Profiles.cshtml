@@ -1,0 +1,45 @@
+﻿@model EmployeeManagement.Entity.Employee
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">My Profile</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 fw-bold">Full Name:</label>
+                        <div class="col-sm-8">@Model.FirstName @Model.LastName</div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 fw-bold">Email:</label>
+                        <div class="col-sm-8">@Model.Email</div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 fw-bold">Department:</label>
+                        <div class="col-sm-8">@Model.Department</div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 fw-bold">Designation:</label>
+                        <div class="col-sm-8">@Model.Designation</div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 fw-bold">Date of Joining:</label>
+                        <div class="col-sm-8">
+                            @(Model.DateOfJoining.HasValue 
+                                ? Model.DateOfJoining.Value.ToString("dd MMM yyyy") 
+                                : "N/A")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
